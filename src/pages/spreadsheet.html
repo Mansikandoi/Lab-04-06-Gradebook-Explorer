@@ -1,0 +1,89 @@
+<!-- src/pages/spreadsheet.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Gradebook Explorer</title>
+
+  <!-- Lab CSS -->
+  <link rel="stylesheet" href="../css/spreadsheet.css" />
+
+  <!-- jQuery (Lab 05) -->
+  <script src="https://code.jquery.com/jquery-4.0.0.min.js"></script>
+
+  <!-- D3 (Lab 06) -->
+  <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+
+  <!-- Lab JS -->
+  <script src="../js/gradebook.js" defer></script>
+  <script src="../js/chart.js" defer></script>
+  <script src="../js/spreadsheet.js" defer></script>
+</head>
+
+<body>
+
+  <!-- ── Page header ──────────────────────────────────────────────────────── -->
+  <header class="page-header">
+    <h1>Gradebook Explorer</h1>
+    <p class="subtitle">
+      Explore a gradebook by selecting rows/columns, editing marks, and visualizing grade distributions.
+    </p>
+  </header>
+
+  <!-- ── Main content ─────────────────────────────────────────────────────── -->
+  <main class="main-content">
+
+    <!-- Selection summary panel -->
+    <section class="card" id="summary-panel">
+      <h2>Selection Summary</h2>
+
+      <div class="summary-grid">
+        <div class="summary-cell selected-cell">
+          <div class="summary-label">Selected</div>
+          <div class="summary-value" id="summary-selected">None: —</div>
+        </div>
+        <div class="summary-cell">
+          <div class="summary-label">Count</div>
+          <div class="summary-value" id="summary-count">0</div>
+        </div>
+        <div class="summary-cell">
+          <div class="summary-label">Mean</div>
+          <div class="summary-value" id="summary-mean">—</div>
+        </div>
+        <div class="summary-cell">
+          <div class="summary-label">Min</div>
+          <div class="summary-value" id="summary-min">—</div>
+        </div>
+        <div class="summary-cell">
+          <div class="summary-label">Max</div>
+          <div class="summary-value" id="summary-max">—</div>
+        </div>
+      </div>
+
+      <div class="instructions">
+        <h3>Instructions</h3>
+        <ul>
+          <li>Click a <strong>column header</strong> to select an assessment.</li>
+          <li>Click a <strong>row header</strong> to select a student.</li>
+          <li>Click a <strong>grade cell</strong> to edit; press <strong>ENTER</strong> to save.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Gradebook table -->
+    <section class="card">
+      <h2>Gradebook</h2>
+      <div id="gradebook-table-container"></div>
+    </section>
+
+    <!-- Chart container (Lab 06) -->
+    <section class="card" id="chart-section" style="display:none;">
+      <h2>Grade Distribution (A–F)</h2>
+      <div id="chart-container"></div>
+    </section>
+
+  </main>
+
+</body>
+</html>
